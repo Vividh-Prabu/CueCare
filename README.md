@@ -100,6 +100,19 @@ Open `<frontend-tunnel-url>/frontend/patient.html?api=<backend-tunnel-url>` on y
 
 ---
 
+---
+
+## PAINAD Verification & QA Test Cases
+
+| Test ID | Feature / Scenario | Input Stimulus | Expected PAINAD Score | Expected System & Dashboard Behavior |
+| :--- | :--- | :--- | :--- | :--- |
+| **TC-01** | **10s Baseline Calibration** | Relaxed face & quiet room during initial 10s sampling | `0 / 10` (`CALM`) | Captures resting facial & ambient RMS floor; prevents false positives from post-stroke asymmetry |
+| **TC-02** | **Mild Isolated Blip** | Brief brow furrow (`< 1` window) | `1–3 / 10` (`MILD`) | Amber gauge segments update; anti-alarm-fatigue filter suppresses spoken alert |
+| **TC-03** | **Sustained Discomfort** | Brow furrow + grimace + 2 vocal moan bursts across consecutive windows | `4–6 / 10` (`MODERATE`) | Terracotta alert state triggers, Shift Log records event, and spoken caregiver alert plays |
+| **TC-04** | **Severe Spike & Consolability** | Marked grimace + restlessness + clicking **Unconsolable +2** | `7–10 / 10` (`SEVERE`) | Oxblood crimson border, high-priority caregiver directive, and immediate alert escalation |
+| **TC-05** | **Privacy Mode Toggle** | Enable **Landmarks-Only Privacy Mode** on `patient.html` | Tracks active score | Raw camera feed blurs while facial landmark mesh continues streaming telemetry |
+| **TC-06** | **Caregiver Acknowledgment** | Click **Acknowledge** or **Mark Reassured +1** | Score adjusts / alert clears | Active voice playback stops immediately and Shift Log updates caregiver status |
+
 ## Clinical Disclaimer
 
 CueCare is an assistive clinical decision-support prototype implementing the PAINAD behavioral framework. It is not a standalone regulated medical device; automated indicators should always be corroborated with direct bedside clinical assessment.
