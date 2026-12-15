@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bed 04 · Bedside Camera Node</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'alabaster-cream': '#F4EFE6',
+            'pure-ivory': '#FAF7F2',
+            'warm-sand': '#E2DBD0',
+            'slate-petrol': '#2C4650',
+            'ochre-amber': '#C88A3B',
+            'burnt-terracotta': '#B0653B',
+            'oxblood-crimson': '#8B1E29',
+          },
+          borderRadius: {
+            'block': '6px',
+            'sm': '10px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+          },
+          spacing: {
+            'gutter-xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Newsreader"', 'serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    .camera-node-viewport {
+      background-color: #182226;
+      border-radius: 24px;
+      box-shadow: 0 16px 36px rgba(44, 70, 80, 0.18);
+    }
+  </style>
+</head>
+<body class="bg-alabaster-cream text-slate-petrol font-body antialiased">
+
+  <main class="min-h-screen w-full bg-alabaster-cream flex flex-col items-center justify-center p-gutter-xl gap-gutter-xl">
+
+    <!-- Quiet Serif Title Above Video Box -->
+    <h1 class="font-headline text-headline-lg text-slate-petrol text-center">
+      Bed 04 · Bedside Camera Node
+    </h1>
+
+    <!-- Centered 16:9 Live Camera Viewport -->
+    <section aria-label="Bedside Camera Feed" class="camera-node-viewport relative aspect-video w-full max-w-4xl border-[1.5px] border-warm-sand overflow-hidden flex items-center justify-center">
+      
+      <!-- Live Webcam Video Element -->
+      <video id="bedside-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
+
+      <!-- Minimal Top-Left Recording Indicator -->
+      <div id="rec-indicator" class="absolute top-5 left-5 z-10 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-sm bg-slate-petrol/90 backdrop-blur-sm text-alabaster-cream font-mono text-mono-sm tabular-nums">
+        <span id="rec-dot" class="inline-block w-2.5 h-2.5 rounded-block bg-oxblood-crimson" aria-hidden="true"></span>
+        <span id="rec-label">REC · BED 04</span>
+      </div>
+
+      <!-- Top-Right Baseline Status Pill -->
+      <div id="calibration-badge" class="absolute top-5 right-5 z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-slate-petrol/90 backdrop-blur-sm text-alabaster-cream font-mono text-mono-sm tabular-nums">
+        <span>BASELINE: DEFAULT</span>
+      </div>
+
+      <!-- Fallback Permission Prompt -->
+      <p id="camera-status-hint" class="absolute z-10 px-4 text-center font-mono text-mono-sm text-alabaster-cream/80 pointer-events-none">
+        Initializing bedside camera and audio sensors...
+      </p>
+
+      <!-- Subtle Corner Alignment Brackets Overlaid on Video -->
+      <svg viewBox="0 0 640 360" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+        <path d="M 192 96 L 168 96 L 168 120" fill="none" stroke="#FAF7F2" stroke-width="1.5" opacity="0.45"></path>
+        <path d="M 448 96 L 472 96 L 472 120" fill="none" stroke="#FAF7F2" stroke-width="1.5" opacity="0.45"></path>
+        <path d="M 192 264 L 168 264 L 168 240" fill="none" stroke="#FAF7F2" stroke-width="1.5" opacity="0.45"></path>
+        <path d="M 448 264 L 472 264 L 472 240" fill="none" stroke="#FAF7F2" stroke-width="1.5" opacity="0.45"></path>
+      </svg>
+    </section>
+
+    <!-- Control Buttons Below Video Box -->
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button id="calibrate-btn" type="button" class="inline-flex items-center justify-center px-5 py-3 rounded-md border border-slate-petrol bg-pure-ivory text-slate-petrol font-label text-label-md transition-colors duration-150 hover:bg-warm-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-petrol">
+        <span id="calibrate-label">Calibrate Baseline (10s)</span>
+      </button>
+
+      <button id="privacy-mode-btn" type="button" class="inline-flex items-center justify-center px-5 py-3 rounded-md border border-slate-petrol bg-pure-ivory text-slate-petrol font-label text-label-md transition-colors duration-150 hover:bg-warm-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-petrol">
+        <span id="privacy-mode-label">Privacy Mode: Off</span>
+      </button>
+
+      <button id="pause-camera-btn" type="button" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-slate-petrol text-alabaster-cream font-label text-label-md transition-colors duration-150 hover:bg-oxblood-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-petrol">
+        <span id="pause-camera-label">Pause Camera</span>
+      </button>
+    </div>
+
+  </main>
+
+  <script type="module" src="./js/patient-node.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.DS_Store
+.env
+*.env
+!.env.example
+.venv/
+__pycache__/
+node_modules/
+backend/alerts/*.mp3
+*.task
+best-checkpoint*
+Unscripted26_Technical_Audit.pdf
