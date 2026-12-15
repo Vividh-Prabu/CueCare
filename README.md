@@ -113,6 +113,14 @@ Open `<frontend-tunnel-url>/frontend/patient.html?api=<backend-tunnel-url>` on y
 | **TC-05** | **Privacy Mode Toggle** | Enable **Landmarks-Only Privacy Mode** on `patient.html` | Tracks active score | Raw camera feed blurs while facial landmark mesh continues streaming telemetry |
 | **TC-06** | **Caregiver Acknowledgment** | Click **Acknowledge** or **Mark Reassured +1** | Score adjusts / alert clears | Active voice playback stops immediately and Shift Log updates caregiver status |
 
+---
+
+## End-to-End Telemetry Verification Checklist
+
+1. **Same-Origin Serving:** Open both `/frontend/patient.html` and `/frontend/` on the same origin (`http://127.0.0.1:5500`) so live video previews and 5-second PAINAD windows sync instantaneously via `BroadcastChannel` alongside FastAPI `/api/pain-event` persistence.
+2. **Browser Audio & Camera Unlock:** Grant both Camera and Microphone permissions on `patient.html` and interact with the page once so `AudioContext` initializes for vocal burst RMS sampling.
+3. **Fallback Resilience:** Confirm scoring, timeline updates, and browser Web Speech alerts continue functioning cleanly even when optional external API keys in `backend/.env` are omitted.
+
 ## Clinical Disclaimer
 
 CueCare is an assistive clinical decision-support prototype implementing the PAINAD behavioral framework. It is not a standalone regulated medical device; automated indicators should always be corroborated with direct bedside clinical assessment.
