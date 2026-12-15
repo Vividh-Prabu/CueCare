@@ -1,4 +1,4 @@
-# CueCare — Real-Time Non-Verbal Pain & Discomfort Monitor
+# CueCare — Real-Time Non-Verbal Pain & Discomfort Monitor.
 
 **CueCare** is a 100% software-only bedside monitoring and caregiver decision-support system built for **non-verbal patients** (post-stroke, advanced dementia, and ICU care). Using only a standard camera and microphone, CueCare continuously evaluates discomfort on the clinical **PAINAD (0–10)** scale and delivers real-time, explainable alerts to caregivers.
 
